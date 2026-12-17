@@ -2,7 +2,7 @@
 
 Usage: python src/inference.py "Is zinger burger available today?"
 """
-import argparse, hashlib, json, sys, time
+import argparse, hashlib, json, os, sys, time
 from pathlib import Path
 import torch
 from safetensors.torch import load_file
@@ -16,11 +16,15 @@ def _sha(path):
 
 
 class ModelPredictor:
-    def __init__(self, root=None, device=None):
+    """Loads the deployed HybridNet. `tag` picks the experiment: 'lab4v2' (default when present) or 'lab4'."""
+
+    def __init__(self, root=None, device=None, tag=None):
         self.root = Path(root or Path(__file__).resolve().parents[1])
         pre = self.root / 'saved_models/preprocessors'
-        path = self.root / 'saved_models/proposed/best_model.safetensors'
-        self.meta = json.loads((pre / 'lab4_model.json').read_text(encoding='utf-8'))
+        tag = tag or os.environ.get('DINEASSIST_MODEL_TAG') or ('lab4v2' if (pre / 'lab4v2_model.json').exists() else 'lab4')
+        self.tag = tag
+        self.meta = json.loads((pre / f'{tag}_model.json').read_text(encoding='utf-8'))
+        path = self.root / self.meta.get('checkpoint', 'saved_models/proposed/best_model.safetensors')
         vocab_path = pre / self.meta.get('vocab_file', 'vocab.json')
         for file, key in [(path, 'checkpoint_sha256'), (vocab_path, 'vocab_sha256'), (pre / 'class_map.json', 'class_map_sha256')]:
             assert _sha(file) == self.meta[key], f'Artifact checksum mismatch: {file.name}'

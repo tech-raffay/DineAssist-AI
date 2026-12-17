@@ -67,10 +67,12 @@ def run(*args):
     subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
 
 def export_evidence():
-    paths = [ROOT/'experiments'/f for f in ('lab4_master_comparison.csv','lab4_ablation_table.csv','lab4_failure_cases.csv','lab4_custom_intent_recall.csv')]
-    paths += [ROOT/'saved_models/weights_manifest.json', ROOT/'saved_models/preprocessors/split_hashes.json',ROOT/'saved_models/preprocessors/lab4_glove.json',ROOT/'configs/lab4.json']
-    paths += [p for p in (ROOT/'experiments/lab4').rglob('*') if p.is_file() and not p.name.endswith(('_probabilities.npz','_predictions.csv'))]
-    dest=ROOT.parent/'DineAssist_AI_Lab4_Report_Evidence.zip'
+    import os
+    cfg=Path(os.environ.get('DINEASSIST_LAB4_CONFIG') or ROOT/'configs/lab4.json'); tag=json.loads(cfg.read_text(encoding='utf-8')).get('tag','lab4')
+    paths = sorted((ROOT/'experiments').glob(f'{tag}_*.csv'))
+    paths += [ROOT/'saved_models/weights_manifest.json', ROOT/'saved_models/preprocessors/split_hashes.json',ROOT/f'saved_models/preprocessors/{tag}_glove.json',cfg]
+    paths += [p for p in (ROOT/'experiments'/tag).rglob('*') if p.is_file() and not p.name.endswith(('_probabilities.npz','_predictions.csv'))]
+    dest=ROOT.parent/f'DineAssist_AI_{tag}_Report_Evidence.zip'
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for p in paths: z.write(p,p.relative_to(ROOT))
     print('Report evidence:',dest)
@@ -80,8 +82,12 @@ def main():
     parser.add_argument('action',choices=['smoke','verify','import-lab3','lab3','lab4','inference','evidence'])
     parser.add_argument('--archive',type=Path,help='Original Lab 3 full project ZIP')
     parser.add_argument('--query',default='Could you check if the garlic bread is available today?')
+    parser.add_argument('--config',type=Path,help='Lab 4 experiment config, e.g. configs/lab4_v2.json')
     parser.add_argument('--fresh',action='store_true',help='Explicitly permit a new Lab 3 experiment (not original results).')
     a=parser.parse_args()
+    if a.config:
+        import os
+        os.environ['DINEASSIST_LAB4_CONFIG']=str(a.config.resolve())
     if a.action=='smoke': run('tests/smoke.py')
     elif a.action=='verify': verify(ROOT)
     elif a.action=='import-lab3':

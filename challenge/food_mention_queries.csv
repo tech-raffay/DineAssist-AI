@@ -1,0 +1,36 @@
+text,intent
+I did not like the pizza,file_complaint
+the burger was raw inside and I'm really upset,file_complaint
+your biryani gave my kid a stomach ache this is unacceptable,file_complaint
+worst fries I have ever eaten,file_complaint
+loved the chocolate cake and want to give you five stars,leave_review
+where can I post feedback about the pasta,leave_review
+the club sandwich was amazing I'd like to share my opinion,leave_review
+I only got one samosa but paid for three,order_issue
+the mango shake leaked all over the bag,order_issue
+the pizza that came is not the one I ordered,order_issue
+please put in an order for a large chicken pizza for home delivery,order_food_online
+I'd like to order some chicken wings through the website,order_food_online
+my garlic bread order still hasn't shown up can you check its status,track_order
+I no longer want the fish sandwich please cancel it,cancel_order
+stop my fried rice order please,cancel_order
+can I make the milkshake a large instead,change_order
+please replace the fries in my order with a salad,change_order
+is there any peanut in the brownie,information_allergens
+can someone with a gluten allergy eat the garlic bread,information_allergens
+how many minutes until my karahi gets here,delivery_time
+when should I expect the grilled chicken to be delivered,delivery_time
+is there a discount if I get three pizzas,check_offers
+any special deal on burgers this weekend,check_offers
+my card was declined when paying for the wings,report_payment_issue
+we need 100 chicken wraps for a wedding can you cater it,order_catering
+do you guys have biryani today,check_item_availability
+is the karahi ready to order tonight,check_item_availability
+got any salad available,check_item_availability
+is lemonade still there or finished,check_item_availability
+can I still get a slice of cheesecake,check_item_availability
+how much for the noodles,check_item_price
+price of karahi please,check_item_price
+what would a chicken biryani cost,check_item_price
+how expensive are your milkshakes,check_item_price
+what do I pay for a zinger burger,check_item_price

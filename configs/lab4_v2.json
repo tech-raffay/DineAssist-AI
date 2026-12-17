@@ -1,0 +1,23 @@
+{
+  "tag": "lab4v2",
+  "description": "HybridNet v2: training-only food-mention augmentation, trainable vectors for training words missing from GloVe, mean pooling (attention removed after the v1 ablation showed it hurt on validation).",
+  "max_epochs": 8,
+  "patience": 2,
+  "learning_rate": 0.001,
+  "gamma": 2.0,
+  "glove": {
+    "repo_id": "stanfordnlp/glove",
+    "filename": "glove.6B.zip",
+    "member": "glove.6B.100d.txt",
+    "dim": 100,
+    "top_k": 50000
+  },
+  "variants": {
+    "full":                 {"cnn": true,  "attention": false, "focal": true,  "glove": true,  "augment": true,  "oov_trainable": true},
+    "with_attention":       {"cnn": true,  "attention": true,  "focal": true,  "glove": true,  "augment": true,  "oov_trainable": true},
+    "without_cnn":          {"cnn": false, "attention": false, "focal": true,  "glove": true,  "augment": true,  "oov_trainable": true},
+    "without_focal":        {"cnn": true,  "attention": false, "focal": false, "glove": true,  "augment": true,  "oov_trainable": true},
+    "without_glove":        {"cnn": true,  "attention": false, "focal": true,  "glove": false, "augment": true,  "oov_trainable": false},
+    "without_augmentation": {"cnn": true,  "attention": false, "focal": true,  "glove": true,  "augment": false, "oov_trainable": true}
+  }
+}

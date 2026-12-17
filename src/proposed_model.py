@@ -71,7 +71,9 @@ class HybridNet(nn.Module):
         return (out, a) if return_attention else out
 
 
-def make_model(meta, variant='full'):
-    flags = VARIANTS[variant]
+def make_model(meta, variant='full', flags=None):
+    """Build a HybridNet. Flags come from the argument, the deployment metadata, or the v1 variant table."""
+    flags = flags or meta.get('flags') or VARIANTS[variant]
+    freeze = flags['glove'] and not flags.get('oov_trainable', False)
     return HybridNet(meta['n_vocab'], meta['n_labels'], meta['embedding_dim'], meta['hidden_dim'], meta['filters'],
-                     cnn=flags['cnn'], attention=flags['attention'], freeze_embedding=flags['glove'])
+                     cnn=flags['cnn'], attention=flags['attention'], freeze_embedding=freeze)
