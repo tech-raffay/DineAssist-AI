@@ -1,0 +1,22 @@
+seed: 42
+split_ratios: [0.70, 0.15, 0.15]
+dataset_id: bitext/Bitext-restaurants-llm-chatbot-training-dataset
+dataset_file: bitext-restaurants-llm-chatbot-training-dataset.csv
+max_length: 48
+vocab_size: 18000
+embedding_dim: 128
+hidden_dim: 96
+batch_size: 32
+eval_batch_size: 64
+max_epochs: 4
+patience: 2
+scratch_lr: 0.001
+transformer_lr: 0.00003
+weight_decay: 0.01
+fast_train_per_class: 200
+mode: fast
+latency_samples: 80
+models: [textcnn, bilstm, distilbert, roberta]
+transformers:
+  distilbert: distilbert/distilbert-base-uncased
+  roberta: FacebookAI/roberta-base

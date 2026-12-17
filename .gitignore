@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+.ipynb_checkpoints/
+.venv/
+data/demo_inventory.sqlite
+
+# Large transformer checkpoints (>100 MB) are attached to the GitHub release
+# instead of being committed. Fetch them with: python scripts/download_weights.py
+saved_models/baselines/distilbert_best.safetensors
+saved_models/baselines/roberta_best.safetensors
