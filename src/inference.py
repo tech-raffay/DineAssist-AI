@@ -20,12 +20,12 @@ class ModelPredictor:
         self.root = Path(root or Path(__file__).resolve().parents[1])
         pre = self.root / 'saved_models/preprocessors'
         path = self.root / 'saved_models/proposed/best_model.safetensors'
-        self.meta = json.loads((pre / 'lab4_model.json').read_text())
+        self.meta = json.loads((pre / 'lab4_model.json').read_text(encoding='utf-8'))
         vocab_path = pre / self.meta.get('vocab_file', 'vocab.json')
         for file, key in [(path, 'checkpoint_sha256'), (vocab_path, 'vocab_sha256'), (pre / 'class_map.json', 'class_map_sha256')]:
             assert _sha(file) == self.meta[key], f'Artifact checksum mismatch: {file.name}'
-        self.vocab = json.loads(vocab_path.read_text())
-        self.labels = {v: k for k, v in json.loads((pre / 'class_map.json').read_text()).items()}
+        self.vocab = json.loads(vocab_path.read_text(encoding='utf-8'))
+        self.labels = {v: k for k, v in json.loads((pre / 'class_map.json').read_text(encoding='utf-8')).items()}
         self.device = torch.device(device or ('cuda' if torch.cuda.is_available() else 'cpu'))
         self.model = make_model(self.meta, self.meta['variant'])
         self.model.load_state_dict(load_file(str(path)), strict=True)

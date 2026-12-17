@@ -25,6 +25,10 @@ src/proposed_model.py             Lab 4: DineAssist HybridNet and its ablation v
 src/train_proposed.py             Lab 4: training, best-checkpoint saving, reload and test evaluation
 src/ablation_study.py             Lab 4: baseline re-evaluation, ablations, master table, plots, error audit, XAI
 src/inference.py                  Lab 4: ModelPredictor, loads saved weights only (no training, no dataset)
+app/main.py                       Terminal: FastAPI routes, validation, error handlers
+app/predictors.py                 Terminal: loads every saved model once, predicts, explains
+app/static/                       Terminal: HTML, CSS and JavaScript frontend
+tests/test_app.py                 web application tests
 tests/smoke.py                    CPU check of every variant and the inference contract
 run_project.py                    one entry point for the whole pipeline
 scripts/download_weights.py       fetch the large transformer checkpoints from the GitHub release
@@ -72,6 +76,77 @@ python tests/smoke.py
 python run_project.py lab4
 python src/inference.py "Is zinger burger available today?"
 ```
+
+## Web application
+
+A FastAPI backend with an HTML/CSS/JavaScript frontend. It runs on a laptop CPU, loads the saved weights once at startup, and contains no training code and no dataset access.
+
+```mermaid
+flowchart LR
+    B["Browser<br/>app/static"] -->|"/predict, /compare"| M["FastAPI<br/>app/main.py"]
+    B -->|"/models, /benchmarks, /plots"| M
+    M --> R["Model registry<br/>app/predictors.py"]
+    R --> H["HybridNet<br/>src/inference.py"]
+    R --> L["TextCNN, BiLSTM, DistilBERT, RoBERTa<br/>src/baselines/models.py"]
+    H --> S[("saved_models/")]
+    L --> S
+    M --> E[("experiments/<br/>stored tables and plots")]
+    M --> D[("Demo menu<br/>in-memory SQLite")]
+```
+
+### Run it (Windows)
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install torch
+pip install -r requirements.txt
+python scripts/download_weights.py --repo tech-raffay/DineAssist-AI --tag v1.0-lab3   # optional: DistilBERT and RoBERTa
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000. If that port is busy, add `--port 8010`. Without the optional download, the app still starts and lists the two transformers as unavailable.
+
+Run the tests with `python -m pytest tests/test_app.py`.
+
+### Features
+
+- Live intent prediction with confidence, latency, top 3 intents and a warning below 60% confidence.
+- HybridNet side by side with any baseline on the same question.
+- Word highlights from token occlusion: each word is hidden once and the probability drop is measured.
+- A Benchmarks tab that reads the stored files in `experiments/`.
+- Clear messages for empty, too long (over 500 characters) or letterless input.
+
+| Route | Purpose |
+|---|---|
+| `GET /health` | status and loaded models |
+| `GET /models` | all five models with stored size and test scores |
+| `POST /predict` | one prediction: `{text, model}` |
+| `POST /compare` | the same text through several models: `{text, models}` |
+| `GET /benchmarks` | stored result tables and plot URLs |
+| `GET /plots/{name}` | stored plots, by whitelisted name only |
+
+### Screenshots
+
+![Live prediction](docs/screenshots/live.png)
+![HybridNet compared with a baseline](docs/screenshots/compare.png)
+![Low-confidence warning](docs/screenshots/low_confidence.png)
+![Validation message](docs/screenshots/validation.png)
+![Benchmarks tab](docs/screenshots/benchmarks.png)
+
+### Benchmark
+
+Test set of 4,427 queries, Tesla T4, from `experiments/lab4_master_comparison.csv`. Latency on a laptop CPU is different.
+
+| Model | Accuracy | Macro-F1 | Parameters | Latency | Size |
+|---|---|---|---|---|---|
+| TextCNN | 97.27% | 94.77% | 0.41 M | 0.96 ms | 1.6 MB |
+| BiLSTM | 96.57% | 91.89% | 0.39 M | 0.97 ms | 1.6 MB |
+| DistilBERT | 99.30% | 98.10% | 66.98 M | 3.84 ms | 267.9 MB |
+| RoBERTa | 99.73% | 99.71% | 124.67 M | 8.00 ms | 498.7 MB |
+| **HybridNet** | 97.11% | 94.95% | 5.45 M (0.33 M trainable) | 2.34 ms | 21.8 MB |
+
+HybridNet beats both lightweight baselines on macro-F1, but not the transformers, and its accuracy is slightly below TextCNN. Its main weakness is price questions with unusual wording, which it often labels as availability (25% recall on `check_item_price`).
 
 ## Using the trained checkpoints
 

@@ -6,3 +6,9 @@ PyYAML==6.0.3
 pandas==2.2.3
 scikit-learn==1.6.1
 matplotlib==3.10.1
+
+# Web application (app/) and its tests
+fastapi==0.168.2
+uvicorn[standard]==0.58.0
+pytest==9.2.0
+httpx==0.29.0

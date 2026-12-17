@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DineAssist AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div>
+        <h1>DineAssist AI</h1>
+        <p>Restaurant customer support: intent recognition</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-live" aria-controls="live" aria-selected="true">Live Inference</button>
+        <button role="tab" id="tab-benchmarks" aria-controls="benchmarks" aria-selected="false" tabindex="-1">Benchmarks</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="live" role="tabpanel" aria-labelledby="tab-live">
+      <form id="form" novalidate>
+        <label for="text">Customer question</label>
+        <textarea id="text" rows="3" placeholder="Is zinger burger available right now?" aria-describedby="count"></textarea>
+        <div class="under-text">
+          <div class="chips" id="chips" role="group" aria-label="Example questions"></div>
+          <span id="count" class="num">0 / 500</span>
+        </div>
+        <div class="controls">
+          <div class="field">
+            <label for="model" id="model-label">Model</label>
+            <select id="model" disabled><option>Loading…</option></select>
+          </div>
+          <label class="check"><input type="checkbox" id="compare"> Compare with baseline</label>
+          <button type="submit" id="submit" class="primary" disabled>Predict intent</button>
+        </div>
+        <p id="model-note" class="quiet"></p>
+      </form>
+
+      <div id="alert" class="alert" role="alert" hidden></div>
+      <p id="verdict" class="verdict" aria-live="polite" hidden></p>
+      <div id="results" class="results"></div>
+
+      <div id="legend" class="legend" hidden>
+        <p><strong>Reading the word highlights.</strong> Each word is hidden once and the model runs again. The number is how much the predicted intent's probability fell, in percentage points. It shows local sensitivity, not proof of cause.</p>
+        <ul>
+          <li><span class="swatch pos"></span> supports the prediction</li>
+          <li><span class="swatch neg"></span> works against it</li>
+          <li><span class="swatch oov">word</span> not in the model vocabulary</li>
+          <li><span class="swatch limit"></span> 60% low-confidence limit on the bar</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="benchmarks" role="tabpanel" aria-labelledby="tab-benchmarks" hidden>
+      <div id="bench-alert" class="alert" role="alert" hidden></div>
+      <div id="bench"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">Customer Support System (DineAssist AI) · AIC380 · M. Awais (FA23-BCS-051) and M. Raffay (FA23-BCS-23)</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
