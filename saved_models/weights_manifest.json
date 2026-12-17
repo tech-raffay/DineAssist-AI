@@ -1,0 +1,82 @@
+{
+  "textcnn": {
+    "filename": "saved_models/baselines/textcnn_best.safetensors",
+    "parameter_count": 407744,
+    "trainable_parameter_count": 407744,
+    "size_mb": 1.631696,
+    "framework": "PyTorch 2.14.1+cu130",
+    "best_val_epoch": 4,
+    "best_val_macro_f1": 0.9840261816670705,
+    "epochs_run": 4,
+    "training_seconds": 9.57,
+    "learning_rate": 0.001,
+    "sha256": "cf417404c54dbe7e5eb0fba4cd5f552b0e8f2e25ecf046b0265dfa91d7797f09",
+    "signature": {
+      "config_sha256": "ffb957e5d3b701891a8fda390ca2a38e7b66b9e79525f7e2eab903f9bbd4b807",
+      "split_sha256": "2d650255fe97757c3e6f4d61f001ab6ab6b2d8394f8c5da3767d1daf54390bff",
+      "vocab_sha256": "1f9fdc655978a66850d2299aeb44cac0efecc00c8472502f353e7740471fbf21",
+      "class_map_sha256": "14e27888535243345e67de0c07ea2b33b325e67f911b19e5722c759b567ae7a7"
+    },
+    "reloaded": true
+  },
+  "bilstm": {
+    "filename": "saved_models/baselines/bilstm_best.safetensors",
+    "parameter_count": 393632,
+    "trainable_parameter_count": 393632,
+    "size_mb": 1.575456,
+    "framework": "PyTorch 2.14.1+cu130",
+    "best_val_epoch": 4,
+    "best_val_macro_f1": 0.9782959701767084,
+    "epochs_run": 4,
+    "training_seconds": 10.36,
+    "learning_rate": 0.001,
+    "sha256": "551fa7ad2e536f05439e21a8ff3ef9dd3d169a0b1e134f49192f3addeaa7516f",
+    "signature": {
+      "config_sha256": "ffb957e5d3b701891a8fda390ca2a38e7b66b9e79525f7e2eab903f9bbd4b807",
+      "split_sha256": "2d650255fe97757c3e6f4d61f001ab6ab6b2d8394f8c5da3767d1daf54390bff",
+      "vocab_sha256": "1f9fdc655978a66850d2299aeb44cac0efecc00c8472502f353e7740471fbf21",
+      "class_map_sha256": "14e27888535243345e67de0c07ea2b33b325e67f911b19e5722c759b567ae7a7"
+    },
+    "reloaded": true
+  },
+  "distilbert": {
+    "filename": "saved_models/baselines/distilbert_best.safetensors",
+    "parameter_count": 66978080,
+    "trainable_parameter_count": 66978080,
+    "size_mb": 267.92524,
+    "framework": "PyTorch 2.14.1+cu130",
+    "best_val_epoch": 4,
+    "best_val_macro_f1": 0.9956747253831819,
+    "epochs_run": 4,
+    "training_seconds": 80.46,
+    "learning_rate": 3e-05,
+    "sha256": "3ab622370cf62066ec2f24c79b1f0caf63b11ddee054cc7a9724bff996610318",
+    "signature": {
+      "config_sha256": "ffb957e5d3b701891a8fda390ca2a38e7b66b9e79525f7e2eab903f9bbd4b807",
+      "split_sha256": "2d650255fe97757c3e6f4d61f001ab6ab6b2d8394f8c5da3767d1daf54390bff",
+      "vocab_sha256": "1f9fdc655978a66850d2299aeb44cac0efecc00c8472502f353e7740471fbf21",
+      "class_map_sha256": "14e27888535243345e67de0c07ea2b33b325e67f911b19e5722c759b567ae7a7"
+    },
+    "reloaded": true
+  },
+  "roberta": {
+    "filename": "saved_models/baselines/roberta_best.safetensors",
+    "parameter_count": 124670240,
+    "trainable_parameter_count": 124670240,
+    "size_mb": 498.70588,
+    "framework": "PyTorch 2.14.1+cu130",
+    "best_val_epoch": 4,
+    "best_val_macro_f1": 0.9964565096361919,
+    "epochs_run": 4,
+    "training_seconds": 161.59,
+    "learning_rate": 3e-05,
+    "sha256": "227225073ab56a9721ffd9ea781f3ce0ce83a3d70b33e41fabadee38b11ea562",
+    "signature": {
+      "config_sha256": "ffb957e5d3b701891a8fda390ca2a38e7b66b9e79525f7e2eab903f9bbd4b807",
+      "split_sha256": "2d650255fe97757c3e6f4d61f001ab6ab6b2d8394f8c5da3767d1daf54390bff",
+      "vocab_sha256": "1f9fdc655978a66850d2299aeb44cac0efecc00c8472502f353e7740471fbf21",
+      "class_map_sha256": "14e27888535243345e67de0c07ea2b33b325e67f911b19e5722c759b567ae7a7"
+    },
+    "reloaded": true
+  }
+}

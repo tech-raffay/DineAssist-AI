@@ -1,0 +1,6 @@
+{
+  "max_length": 48,
+  "normalization": "NFKC lowercase word tokens; placeholders converted to words",
+  "fit_on": "train_used.csv",
+  "mode": "fast"
+}

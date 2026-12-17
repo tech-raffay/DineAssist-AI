@@ -1,0 +1,34 @@
+{
+  "source": "bitext/Bitext-restaurants-llm-chatbot-training-dataset",
+  "source_sha256": "87d22448f37ec57ab99d020ef647bc8edd21364578c88221af9591e85e814c8a",
+  "license": "CDLA-Sharing-1.0",
+  "raw_rows": 30000,
+  "public_rows_after_cleaning": 28980,
+  "conflicting_normalized_keys_removed": 0,
+  "num_classes": 32,
+  "split_counts": {
+    "train": 20686,
+    "val": 4427,
+    "test": 4427,
+    "train_used": 6400
+  },
+  "source_counts": {
+    "train": {
+      "bitext": 20286,
+      "custom_synthetic": 400
+    },
+    "val": {
+      "bitext": 4347,
+      "custom_synthetic": 80
+    },
+    "test": {
+      "bitext": 4347,
+      "custom_synthetic": 80
+    }
+  },
+  "mode": "fast",
+  "seed": 42,
+  "exact_normalized_overlap": 0,
+  "custom_template_family_overlap": 0,
+  "limitation": "Public synthetic paraphrases may share underlying templates; exact normalized overlap is checked but semantic near-duplicate leakage is not ruled out."
+}

@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.9656652360515021,
+  "macro_precision": 0.917604726304875,
+  "macro_recall": 0.9229698071890975,
+  "macro_f1": 0.918892455397074,
+  "weighted_precision": 0.9576373145942396,
+  "weighted_recall": 0.9656652360515021,
+  "weighted_f1": 0.960825781832696,
+  "roc_auc_macro_ovr": 0.9994379884450041,
+  "pr_auc_macro_ap": 0.9582640635579192,
+  "model": "bilstm",
+  "test_loss": 0.10878519904729285,
+  "parameters_m": 0.393632,
+  "latency_ms": 1.3267485749921093,
+  "latency_p95_ms": 1.4376546999756101,
+  "size_mb": 1.575456,
+  "best_val_epoch": 4,
+  "best_val_macro_f1": 0.9782959701767084,
+  "test_samples": 4427,
+  "device": "Tesla T4",
+  "latency_scope": "FP32 single sample model forward, excluding tokenization and transfer"
+}
