@@ -1,0 +1,13 @@
+{
+  "n_labels": 32,
+  "hidden_dim": 96,
+  "filters": 64,
+  "max_length": 48,
+  "n_vocab": 51259,
+  "embedding_dim": 100,
+  "vocab_file": "lab4_vocab.json",
+  "variant": "full",
+  "checkpoint_sha256": "088cfbbe5bce38c98ca471c2927a8e3f4c5f759a7a532f5557671e3727108fe9",
+  "vocab_sha256": "d1ea5b7b80ec2ce70cb3d9ea23724708e873e0d8289d113ed634f8dd62750c4d",
+  "class_map_sha256": "14e27888535243345e67de0c07ea2b33b325e67f911b19e5722c759b567ae7a7"
+}

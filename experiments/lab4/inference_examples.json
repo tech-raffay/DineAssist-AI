@@ -1,0 +1,209 @@
+[
+  {
+    "query": "Could you tell me if the garlic bread is still available this evening?",
+    "prediction": "check_item_availability",
+    "confidence": 0.9916633367538452,
+    "latency_ms": 2.9827969999587367,
+    "explanation": {
+      "method": "Replace one token with UNK and measure predicted-class probability drop; a local sensitivity explanation, not causal proof",
+      "tokens": [
+        {
+          "token": "could",
+          "in_vocabulary": true,
+          "probability_drop": 0.00010210275650024414,
+          "attention_weight": 3.564214785001241e-05
+        },
+        {
+          "token": "you",
+          "in_vocabulary": true,
+          "probability_drop": 0.00022083520889282227,
+          "attention_weight": 3.2070176530396566e-05
+        },
+        {
+          "token": "tell",
+          "in_vocabulary": true,
+          "probability_drop": 0.002213895320892334,
+          "attention_weight": 3.100006142631173e-05
+        },
+        {
+          "token": "me",
+          "in_vocabulary": true,
+          "probability_drop": 0.0011157393455505371,
+          "attention_weight": 3.0179078748915344e-05
+        },
+        {
+          "token": "if",
+          "in_vocabulary": true,
+          "probability_drop": -0.0029805898666381836,
+          "attention_weight": 4.517783600022085e-05
+        },
+        {
+          "token": "the",
+          "in_vocabulary": true,
+          "probability_drop": -0.006282389163970947,
+          "attention_weight": 5.38382118975278e-05
+        },
+        {
+          "token": "garlic",
+          "in_vocabulary": true,
+          "probability_drop": 0.0057353973388671875,
+          "attention_weight": 0.17676468193531036
+        },
+        {
+          "token": "bread",
+          "in_vocabulary": true,
+          "probability_drop": 0.03560042381286621,
+          "attention_weight": 0.7814462184906006
+        },
+        {
+          "token": "is",
+          "in_vocabulary": true,
+          "probability_drop": 0.014716267585754395,
+          "attention_weight": 0.009363466873764992
+        },
+        {
+          "token": "still",
+          "in_vocabulary": true,
+          "probability_drop": 0.014277338981628418,
+          "attention_weight": 0.0008152194786816835
+        },
+        {
+          "token": "available",
+          "in_vocabulary": true,
+          "probability_drop": 0.0010066032409667969,
+          "attention_weight": 0.0003536913136485964
+        },
+        {
+          "token": "this",
+          "in_vocabulary": true,
+          "probability_drop": 0.002330005168914795,
+          "attention_weight": 0.00011444483243394643
+        },
+        {
+          "token": "evening",
+          "in_vocabulary": true,
+          "probability_drop": 0.025440454483032227,
+          "attention_weight": 0.030914468690752983
+        }
+      ]
+    }
+  },
+  {
+    "query": "What would the chicken wrap cost me today?",
+    "prediction": "check_item_availability",
+    "confidence": 0.9382447600364685,
+    "latency_ms": 2.9517020000184857,
+    "explanation": {
+      "method": "Replace one token with UNK and measure predicted-class probability drop; a local sensitivity explanation, not causal proof",
+      "tokens": [
+        {
+          "token": "what",
+          "in_vocabulary": true,
+          "probability_drop": 0.005767405033111572,
+          "attention_weight": 3.753975033760071e-05
+        },
+        {
+          "token": "would",
+          "in_vocabulary": true,
+          "probability_drop": -0.03195983171463013,
+          "attention_weight": 4.249675112077966e-05
+        },
+        {
+          "token": "the",
+          "in_vocabulary": true,
+          "probability_drop": -0.027876615524291992,
+          "attention_weight": 5.5587028327863663e-05
+        },
+        {
+          "token": "chicken",
+          "in_vocabulary": true,
+          "probability_drop": 0.21923774480819702,
+          "attention_weight": 0.6251976490020752
+        },
+        {
+          "token": "wrap",
+          "in_vocabulary": true,
+          "probability_drop": 0.04549497365951538,
+          "attention_weight": 0.33571168780326843
+        },
+        {
+          "token": "cost",
+          "in_vocabulary": true,
+          "probability_drop": -0.0009983181953430176,
+          "attention_weight": 0.03830745443701744
+        },
+        {
+          "token": "me",
+          "in_vocabulary": true,
+          "probability_drop": 0.008024632930755615,
+          "attention_weight": 0.00032719262526370585
+        },
+        {
+          "token": "today",
+          "in_vocabulary": true,
+          "probability_drop": 0.08589035272598267,
+          "attention_weight": 0.0003203944943379611
+        }
+      ]
+    }
+  },
+  {
+    "query": "Can you check where my delivery has reached?",
+    "prediction": "delivery_time",
+    "confidence": 0.6740959882736206,
+    "latency_ms": 2.7360110000245186,
+    "explanation": {
+      "method": "Replace one token with UNK and measure predicted-class probability drop; a local sensitivity explanation, not causal proof",
+      "tokens": [
+        {
+          "token": "can",
+          "in_vocabulary": true,
+          "probability_drop": 0.021723926067352295,
+          "attention_weight": 0.00012260554649401456
+        },
+        {
+          "token": "you",
+          "in_vocabulary": true,
+          "probability_drop": 0.06467264890670776,
+          "attention_weight": 8.590698416810483e-05
+        },
+        {
+          "token": "check",
+          "in_vocabulary": true,
+          "probability_drop": 0.5592438578605652,
+          "attention_weight": 0.0007315298425965011
+        },
+        {
+          "token": "where",
+          "in_vocabulary": true,
+          "probability_drop": 0.4432321786880493,
+          "attention_weight": 0.00013094866881147027
+        },
+        {
+          "token": "my",
+          "in_vocabulary": true,
+          "probability_drop": -0.28706109523773193,
+          "attention_weight": 0.00016451228293590248
+        },
+        {
+          "token": "delivery",
+          "in_vocabulary": true,
+          "probability_drop": 0.6181987524032593,
+          "attention_weight": 0.9920950531959534
+        },
+        {
+          "token": "has",
+          "in_vocabulary": true,
+          "probability_drop": -0.17034631967544556,
+          "attention_weight": 0.0012552186381071806
+        },
+        {
+          "token": "reached",
+          "in_vocabulary": true,
+          "probability_drop": 0.03489351272583008,
+          "attention_weight": 0.00541421165689826
+        }
+      ]
+    }
+  }
+]

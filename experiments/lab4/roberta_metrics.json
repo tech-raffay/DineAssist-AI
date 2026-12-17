@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.997289360740908,
+  "macro_precision": 0.9968851206481792,
+  "macro_recall": 0.9974537348375792,
+  "macro_f1": 0.9971476673554196,
+  "weighted_precision": 0.9973300911553886,
+  "weighted_recall": 0.997289360740908,
+  "weighted_f1": 0.9972903502272875,
+  "roc_auc_macro_ovr": 0.9999935249098227,
+  "pr_auc_macro_ap": 0.999836281824285,
+  "model": "roberta",
+  "test_loss": 0.017156182065259422,
+  "parameters_m": 124.67024,
+  "trainable_parameters_m": 124.67024,
+  "latency_ms": 7.999638700002976,
+  "latency_p95_ms": 10.021902899987365,
+  "size_mb": 498.70588,
+  "best_val_epoch": 4,
+  "best_val_macro_f1": 0.9964565096361919,
+  "test_samples": 4427,
+  "device": "Tesla T4"
+}
