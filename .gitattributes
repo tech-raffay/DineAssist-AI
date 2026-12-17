@@ -1,0 +1,6 @@
+# Checksummed artifacts must keep their exact bytes on every OS (no CRLF conversion on Windows).
+configs/** -text
+data/** -text
+saved_models/** -text
+experiments/** -text
+*.safetensors binary
