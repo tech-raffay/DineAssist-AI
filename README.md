@@ -20,9 +20,16 @@ src/baselines/train_baselines.py  training, best-checkpoint saving, reload and t
 src/metrics.py                    shared metrics: accuracy, precision, recall, F1, ROC-AUC, PR-AUC, latency
 src/report_results.py             tables, learning curves, confusion matrices, ROC/PR curves, gap analysis
 src/demo.py                       reload best model and answer queries against a toy SQLite menu
+src/glove_vocab.py                Lab 4: vocabulary from training data + GloVe 6B (100d), frozen embedding table
+src/proposed_model.py             Lab 4: DineAssist HybridNet and its ablation variants
+src/train_proposed.py             Lab 4: training, best-checkpoint saving, reload and test evaluation
+src/ablation_study.py             Lab 4: baseline re-evaluation, ablations, master table, plots, error audit, XAI
+src/inference.py                  Lab 4: ModelPredictor, loads saved weights only (no training, no dataset)
+tests/smoke.py                    CPU check of every variant and the inference contract
 run_project.py                    one entry point for the whole pipeline
 scripts/download_weights.py       fetch the large transformer checkpoints from the GitHub release
-notebooks/colab_lab3_runner.ipynb run everything on a Colab GPU
+notebooks/colab_lab3_runner.ipynb Lab 3 on a Colab GPU
+notebooks/colab_lab4_runner.ipynb Lab 4 on a Colab GPU (same Drive folder)
 data/                             locked train / val / test / train_used splits (generated)
 saved_models/                     checkpoints, preprocessors, weights_manifest.json (generated)
 experiments/                      metrics, predictions and plots (generated)
@@ -43,6 +50,29 @@ python run_project.py lab3 --fresh # full experiment
 python run_project.py verify       # check split hashes and checkpoints
 ```
 
+## Lab 4: DineAssist HybridNet
+
+The Lab 3 gap analysis showed that the lightweight baselines fail on the two project-specific intents: on the test set BiLSTM recalls only 2.5% of `check_item_availability` and `check_item_price` queries, and TextCNN 15% of price queries. The test queries use words that never occur in the 6,400 training samples ("purchase", "served", "set me back"), which the training-only vocabulary maps to `<UNK>`. Only RoBERTa (499 MB) handles them.
+
+HybridNet combines four components, each removed in one ablation variant:
+
+| Component | Purpose | Ablation variant |
+|---|---|---|
+| Frozen GloVe 6B 100d embeddings (~50k words) | meaning for words unseen in training | `without_glove` (Lab 3 vocabulary, trainable embeddings) |
+| Multi-scale CNN (kernels 3/5/7, 64 filters each) | local phrases such as "in stock" | `without_cnn` |
+| Masked additive attention | weight the informative tokens | `without_attention` (masked mean pooling) |
+| Focal loss (γ = 2) | focus training on hard examples | `without_focal` (cross-entropy) |
+
+All variants use the locked Lab 3 split, seed 42, AdamW (lr 0.001), batch 32, up to 8 epochs with patience 2, and checkpoint selection by validation macro-F1. The GloVe vocabulary is built from training data and GloVe only. Lab 3 used a 4-epoch budget.
+
+Run on Colab with `notebooks/colab_lab4_runner.ipynb`, or locally:
+
+```bash
+python tests/smoke.py
+python run_project.py lab4
+python src/inference.py "Is zinger burger available today?"
+```
+
 ## Using the trained checkpoints
 
 TextCNN and BiLSTM weights are committed in `saved_models/baselines/`. DistilBERT (~268 MB) and RoBERTa (~499 MB) are too large for Git and are attached to the `v1.0-lab3` release. Download and verify them with:
@@ -61,6 +91,8 @@ python -m src.demo --query "Is zinger burger available right now?"
 - `src/demo.py` uses a toy SQLite menu; it is not a live restaurant system.
 
 ## Data source and licence
+
+GloVe: J. Pennington, R. Socher and C. D. Manning (2014), *GloVe: Global Vectors for Word Representation*, PDDL licence, https://nlp.stanford.edu/projects/glove/ (downloaded from https://huggingface.co/stanfordnlp/glove).
 
 Bitext Innovations (2024), *Restaurants LLM Chatbot Training Dataset*, CDLA-Sharing-1.0: https://huggingface.co/datasets/bitext/Bitext-restaurants-llm-chatbot-training-dataset. Two extra intents (`check_item_availability`, `check_item_price`) were added from synthetic templates, with separate template families in each split. Pretrained models: `distilbert/distilbert-base-uncased` and `FacebookAI/roberta-base` from Hugging Face.
 
