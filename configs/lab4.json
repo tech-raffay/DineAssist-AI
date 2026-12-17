@@ -1,0 +1,13 @@
+{
+  "max_epochs": 8,
+  "patience": 2,
+  "learning_rate": 0.001,
+  "gamma": 2.0,
+  "glove": {
+    "repo_id": "stanfordnlp/glove",
+    "filename": "glove.6B.zip",
+    "member": "glove.6B.100d.txt",
+    "dim": 100,
+    "top_k": 50000
+  }
+}
