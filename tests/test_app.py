@@ -150,9 +150,11 @@ def test_missing_weights_are_listed_as_unavailable(client, monkeypatch, tmp_path
 
 def test_benchmarks(client):
     body = client.get('/benchmarks').json()
-    assert [len(body[k]) for k in ('master', 'ablation', 'custom_intent_recall')] == [5, 5, 9]
+    expected = {k: list(csv.DictReader(open(ROOT / f'experiments/{TAG}_{f}.csv', encoding='utf-8')))
+                for k, f in (('master', 'master_comparison'), ('ablation', 'ablation_table'), ('custom_intent_recall', 'custom_intent_recall'))}
+    assert [len(body[k]) for k in expected] == [len(v) for v in expected.values()]
     assert body['failure_cases']
-    assert body['ablation'][0]['macro_f1'] == 0.9495390131510125
+    assert body['ablation'][0]['macro_f1'] == float(expected['ablation'][0]['macro_f1'])
     for url in body['plots']:
         response = client.get(url)
         assert response.status_code == 200 and response.headers['content-type'] == 'image/png'
