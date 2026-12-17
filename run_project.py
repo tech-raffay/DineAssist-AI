@@ -67,8 +67,8 @@ def run(*args):
     subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
 
 def export_evidence():
-    paths = [ROOT/'experiments'/f for f in ('lab4_master_comparison.csv','lab4_ablation_table.csv','lab4_failure_cases.csv')]
-    paths += [ROOT/'saved_models/weights_manifest.json', ROOT/'saved_models/preprocessors/split_hashes.json',ROOT/'configs/lab4.json']
+    paths = [ROOT/'experiments'/f for f in ('lab4_master_comparison.csv','lab4_ablation_table.csv','lab4_failure_cases.csv','lab4_custom_intent_recall.csv')]
+    paths += [ROOT/'saved_models/weights_manifest.json', ROOT/'saved_models/preprocessors/split_hashes.json',ROOT/'saved_models/preprocessors/lab4_glove.json',ROOT/'configs/lab4.json']
     paths += [p for p in (ROOT/'experiments/lab4').rglob('*') if p.is_file() and not p.name.endswith(('_probabilities.npz','_predictions.csv'))]
     dest=ROOT.parent/'DineAssist_AI_Lab4_Report_Evidence.zip'
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
@@ -93,7 +93,7 @@ def main():
             parser.error('Existing experiment detected. Use a clean extracted project for fresh training.')
         run('-m','src.data_pipeline');run('-m','src.baselines.train_baselines','--action','both');run('-m','src.report_results');verify(ROOT)
     elif a.action=='lab4':
-        verify(ROOT);run('-m','src.architecture_diagram');run('-m','src.ablation_study','--action','all');run('src/inference.py',a.query);export_evidence()
+        verify(ROOT);run('-m','src.architecture_diagram');run('-m','src.glove_vocab');run('-m','src.ablation_study','--action','all');run('src/inference.py',a.query);export_evidence()
     elif a.action=='inference': run('src/inference.py',a.query)
     elif a.action=='evidence': export_evidence()
 
