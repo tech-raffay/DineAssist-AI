@@ -20,11 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PRE = ROOT / 'saved_models/preprocessors'
 MANIFEST = ROOT / 'saved_models/weights_manifest.json'
 
+# Experiment of the deployed HybridNet: v2 ('lab4v2') once its artifacts exist, otherwise v1 ('lab4').
+TAG = 'lab4v2' if (PRE / 'lab4v2_model.json').exists() else 'lab4'
+HYBRID_NAME = 'DineAssist HybridNet v2' if TAG == 'lab4v2' else 'DineAssist HybridNet'
+
 LOW_CONFIDENCE = 0.60
 OCCLUSION_BATCH = 16
 # model id -> (display name, kind, key in weights_manifest.json)
 MODELS = {
-    'hybridnet': ('DineAssist HybridNet', 'proposed', 'proposed'),
+    'hybridnet': (HYBRID_NAME, 'proposed', 'proposed' if TAG == 'lab4' else f'proposed_{TAG}'),
     'textcnn': ('TextCNN', 'baseline', 'textcnn'),
     'bilstm': ('BiLSTM', 'baseline', 'bilstm'),
     'distilbert': ('DistilBERT', 'baseline', 'distilbert'),
@@ -45,7 +49,7 @@ class HybridPredictor:
     """Wraps src.inference.ModelPredictor and adds the top-3 list the UI needs."""
 
     def __init__(self):
-        self.inner = ModelPredictor(device='cpu')
+        self.inner = ModelPredictor(device='cpu', tag=TAG)
         self.max_length = self.inner.meta['max_length']
 
     @torch.inference_mode()

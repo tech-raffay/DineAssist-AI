@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.predictors import MANIFEST, MODELS, ROOT, Registry, read_json
+from app.predictors import MANIFEST, MODELS, ROOT, TAG, Registry, read_json
 
 log = logging.getLogger('dineassist')
 
@@ -21,13 +21,15 @@ EXP = ROOT / 'experiments'
 STATIC = Path(__file__).resolve().parent / 'static'
 MAX_CHARS = 500
 TABLES = {
-    'master': 'lab4_master_comparison.csv',
-    'ablation': 'lab4_ablation_table.csv',
-    'custom_intent_recall': 'lab4_custom_intent_recall.csv',
-    'failure_cases': 'lab4_failure_cases.csv',
+    'master': f'{TAG}_master_comparison.csv',
+    'ablation': f'{TAG}_ablation_table.csv',
+    'custom_intent_recall': f'{TAG}_custom_intent_recall.csv',
+    'failure_cases': f'{TAG}_failure_cases.csv',
 }
+if (EXP / f'{TAG}_challenge_results.csv').exists():
+    TABLES['challenge'] = f'{TAG}_challenge_results.csv'
 # Public plot name -> file. Only these names are served, so a request can never choose its own path.
-PLOTS = {p.name: p for p in sorted((EXP / 'lab4/plots').glob('*.png'))}
+PLOTS = {p.name: p for p in sorted((EXP / TAG / 'plots').glob('*.png'))}
 PLOTS.update({f'lab3_{p.name}': p for p in sorted((EXP / 'plots').glob('*.png'))})
 # Same three rows as the toy menu in src/demo.py: (name, price in PKR, stock)
 DEMO_MENU = [('zinger burger', 450, 12), ('chicken pizza', 950, 0), ('cheese fries', 350, 8)]

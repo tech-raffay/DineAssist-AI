@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app import main, predictors  # noqa: E402
+from app.predictors import TAG, HYBRID_NAME  # noqa: E402
 
 MODEL_IDS = ['hybridnet', 'textcnn', 'bilstm', 'distilbert', 'roberta']
 QUERY = 'Is zinger burger available right now?'
@@ -56,10 +57,10 @@ def test_models_list_matches_stored_results(client):
     listed = client.get('/models').json()
     assert [m['id'] for m in listed] == MODEL_IDS
     assert [m['kind'] for m in listed] == ['proposed'] + ['baseline'] * 4
-    with open(ROOT / 'experiments/lab4_master_comparison.csv', encoding='utf-8') as f:
+    with open(ROOT / f'experiments/{TAG}_master_comparison.csv', encoding='utf-8') as f:
         stored = {row['model']: row for row in csv.DictReader(f)}
     for m in listed:
-        row = stored['DineAssist HybridNet' if m['id'] == 'hybridnet' else m['id']]
+        row = stored[HYBRID_NAME if m['id'] == 'hybridnet' else m['id']]
         assert m['test_accuracy'] == float(row['accuracy'])
         assert m['test_macro_f1'] == float(row['macro_f1'])
         assert m['params_m'] == pytest.approx(float(row['parameters_m']))
@@ -80,7 +81,7 @@ def test_live_predictions_match_stored_predictions(client, model_id):
     """Preprocessing parity: the app must reproduce the evaluation run."""
     skip_if_unavailable(client, model_id)
     file = 'full' if model_id == 'hybridnet' else model_id
-    with open(ROOT / f'experiments/lab4/{file}_predictions.csv', encoding='utf-8') as f:
+    with open(ROOT / f'experiments/{TAG}/{file}_predictions.csv', encoding='utf-8') as f:
         rows = list(csv.DictReader(f))[::443]
     for row in rows:
         result = client.post('/predict', json={'text': row['text'], 'model': model_id}).json()
