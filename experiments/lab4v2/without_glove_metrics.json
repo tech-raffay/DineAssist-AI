@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.9733453806189293,
+  "macro_precision": 0.974522624821837,
+  "macro_recall": 0.9478746254198602,
+  "macro_f1": 0.9537129836267106,
+  "weighted_precision": 0.9748967485749376,
+  "weighted_recall": 0.9733453806189293,
+  "weighted_f1": 0.971665912528156,
+  "roc_auc_macro_ovr": 0.9994565346173641,
+  "pr_auc_macro_ap": 0.9752084295076674,
+  "model": "without_glove",
+  "test_loss": 0.11931199151774359,
+  "parameters_m": 0.564704,
+  "trainable_parameters_m": 0.564704,
+  "latency_ms": 1.8895230000026686,
+  "latency_p95_ms": 2.0925141000759595,
+  "size_mb": 2.260536,
+  "best_val_epoch": 4,
+  "best_val_macro_f1": 0.9696138252976529,
+  "test_samples": 4427,
+  "device": "Tesla T4"
+}

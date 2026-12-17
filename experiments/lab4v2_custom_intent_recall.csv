@@ -1,0 +1,11 @@
+model,check_item_availability_recall,check_item_availability_support,check_item_price_recall,check_item_price_support
+textcnn,0.65,40,0.15,40
+bilstm,0.025,40,0.025,40
+distilbert,1.0,40,0.5,40
+roberta,1.0,40,1.0,40
+full,0.625,40,0.9,40
+with_attention,0.875,40,0.5,40
+without_cnn,0.425,40,0.6,40
+without_focal,0.575,40,0.3,40
+without_glove,0.4,40,0.425,40
+without_augmentation,0.975,40,0.725,40

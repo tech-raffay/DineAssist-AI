@@ -1,0 +1,6 @@
+model,row_id,query,true_intent,predicted_intent,confidence,root_cause_hypothesis,top_occlusion_tokens
+full,bitext:19192,i got to changemy online order how can i do it,change_order,order_food_online,0.9635972,Out-of-vocabulary tokens: changemy.,"order (+0.440), to (+0.161), online (+0.111)"
+full,bitext:14830,"I want information about your fucking legalnotices, where can I get it?",privacy_policy,information_company,0.9495318,Wording overlaps between privacy_policy and information_company; most influential tokens listed.,"your (+0.910), about (+0.130), where (+0.067)"
+full,bitext:13791,how can i olpen a franchise,franchising,apply_franchise,0.9035568,Out-of-vocabulary tokens: olpen.,"franchise (+0.777), a (+0.638), how (+0.176)"
+full,bitext:23183,"I got to check the staus of my online order, can you help me?",track_order,delivery_time,0.9017121,Wording overlaps between track_order and delivery_time; most influential tokens listed.,"check (+0.542), of (+0.341), the (+0.330)"
+full,bitext:9383,"I want to know more about the ewvents at your coffee shop, find some information",events,information_company,0.8681368,Out-of-vocabulary tokens: ewvents.,"your (+0.532), coffee (+0.229), more (+0.215)"

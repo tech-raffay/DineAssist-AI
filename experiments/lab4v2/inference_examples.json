@@ -1,0 +1,197 @@
+[
+  {
+    "query": "Could you tell me if the garlic bread is still available this evening?",
+    "prediction": "check_item_availability",
+    "confidence": 0.9190985560417175,
+    "latency_ms": 2.1002250000492495,
+    "explanation": {
+      "method": "Replace one token with UNK and measure predicted-class probability drop; a local sensitivity explanation, not causal proof",
+      "tokens": [
+        {
+          "token": "could",
+          "in_vocabulary": true,
+          "probability_drop": 0.04445594549179077,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "you",
+          "in_vocabulary": true,
+          "probability_drop": 0.05486685037612915,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "tell",
+          "in_vocabulary": true,
+          "probability_drop": -0.029398739337921143,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "me",
+          "in_vocabulary": true,
+          "probability_drop": -0.02217578887939453,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "if",
+          "in_vocabulary": true,
+          "probability_drop": 0.06525695323944092,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "the",
+          "in_vocabulary": true,
+          "probability_drop": -0.059636473655700684,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "garlic",
+          "in_vocabulary": true,
+          "probability_drop": 0.13854241371154785,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "bread",
+          "in_vocabulary": true,
+          "probability_drop": -0.012820720672607422,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "is",
+          "in_vocabulary": true,
+          "probability_drop": 0.015172898769378662,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "still",
+          "in_vocabulary": true,
+          "probability_drop": 0.036006808280944824,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "available",
+          "in_vocabulary": true,
+          "probability_drop": 0.2513911724090576,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "this",
+          "in_vocabulary": true,
+          "probability_drop": -0.020462334156036377,
+          "attention_weight": 0.07692307978868484
+        },
+        {
+          "token": "evening",
+          "in_vocabulary": true,
+          "probability_drop": 0.024837374687194824,
+          "attention_weight": 0.07692307978868484
+        }
+      ]
+    }
+  },
+  {
+    "query": "What would the chicken wrap cost me today?",
+    "prediction": "check_item_price",
+    "confidence": 0.9657524824142456,
+    "latency_ms": 2.754819000074349,
+    "explanation": {
+      "method": "Replace one token with UNK and measure predicted-class probability drop; a local sensitivity explanation, not causal proof",
+      "tokens": [
+        {
+          "token": "what",
+          "in_vocabulary": true,
+          "probability_drop": 0.0649537444114685,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "would",
+          "in_vocabulary": true,
+          "probability_drop": 0.02498990297317505,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "the",
+          "in_vocabulary": true,
+          "probability_drop": 0.010199129581451416,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "chicken",
+          "in_vocabulary": true,
+          "probability_drop": 0.06969785690307617,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "wrap",
+          "in_vocabulary": true,
+          "probability_drop": -0.01096564531326294,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "cost",
+          "in_vocabulary": true,
+          "probability_drop": 0.5039207935333252,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "me",
+          "in_vocabulary": true,
+          "probability_drop": -0.01896148920059204,
+          "attention_weight": 0.125
+        },
+        {
+          "token": "today",
+          "in_vocabulary": true,
+          "probability_drop": -0.002595186233520508,
+          "attention_weight": 0.125
+        }
+      ]
+    }
+  },
+  {
+    "query": "I did not like the pizza",
+    "prediction": "check_item_availability",
+    "confidence": 0.588413655757904,
+    "latency_ms": 3.0017570001064087,
+    "explanation": {
+      "method": "Replace one token with UNK and measure predicted-class probability drop; a local sensitivity explanation, not causal proof",
+      "tokens": [
+        {
+          "token": "i",
+          "in_vocabulary": true,
+          "probability_drop": 0.14327234029769897,
+          "attention_weight": 0.1666666716337204
+        },
+        {
+          "token": "did",
+          "in_vocabulary": true,
+          "probability_drop": -0.02547544240951538,
+          "attention_weight": 0.1666666716337204
+        },
+        {
+          "token": "not",
+          "in_vocabulary": true,
+          "probability_drop": 0.14993816614151,
+          "attention_weight": 0.1666666716337204
+        },
+        {
+          "token": "like",
+          "in_vocabulary": true,
+          "probability_drop": 0.4913356900215149,
+          "attention_weight": 0.1666666716337204
+        },
+        {
+          "token": "the",
+          "in_vocabulary": true,
+          "probability_drop": -0.11052495241165161,
+          "attention_weight": 0.1666666716337204
+        },
+        {
+          "token": "pizza",
+          "in_vocabulary": true,
+          "probability_drop": 0.5776525735855103,
+          "attention_weight": 0.1666666716337204
+        }
+      ]
+    }
+  }
+]

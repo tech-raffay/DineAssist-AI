@@ -1,0 +1,23 @@
+{
+  "n_labels": 32,
+  "hidden_dim": 96,
+  "filters": 64,
+  "max_length": 48,
+  "flags": {
+    "cnn": true,
+    "attention": false,
+    "focal": true,
+    "glove": true,
+    "augment": true,
+    "oov_trainable": true
+  },
+  "n_vocab": 51264,
+  "embedding_dim": 100,
+  "vocab_file": "lab4v2_vocab.json",
+  "variant": "full",
+  "experiment": "lab4v2",
+  "checkpoint": "saved_models/proposed_lab4v2/best_model.safetensors",
+  "checkpoint_sha256": "c9d9c9e114419d0bf18fae49c62596880105ddc222ae495111cfec1eb70d6b2c",
+  "vocab_sha256": "8e0e768dd9296268b2e697ded4d25b3e4cd983ea03912f721fa5d6e1e6c1224c",
+  "class_map_sha256": "14e27888535243345e67de0c07ea2b33b325e67f911b19e5722c759b567ae7a7"
+}
